@@ -1,0 +1,63 @@
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+sqlalchemy==2.0.23
+pydantic[email]==2.5.0
+python-multipart==0.0.6
+psycopg2-binary==2.9.9
+alembic==1.12.1
+python-dotenv==1.0.0
+
+
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+httpx==0.25.2
+getgauge==0.3.17
+flake8==6.1.0
+black==23.11.0
+isort==5.12.0
+mypy==1.7.1
+pre-commit==3.6.0
+
+task-manager/
+├── app/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── config.py                 # ✅ NEW: Configuration management
+│   ├── database.py               # ✅ RENAME: db.py -> database.py
+│   ├── dependencies.py           # ✅ NEW: Common dependencies
+│   ├── exceptions.py             # ✅ NEW: Custom exceptions
+│   ├── models/                   # ✅ NEW: Separate models package
+│   │   ├── __init__.py
+│   │   └── task.py
+│   ├── schemas/                  # ✅ NEW: Separate schemas package
+│   │   ├── __init__.py
+│   │   └── task.py
+│   ├── routers/                  # ✅ NEW: API routes
+│   │   ├── __init__.py
+│   │   └── tasks.py
+│   ├── services/                 # ✅ NEW: Business logic
+│   │   ├── __init__.py
+│   │   └── task_service.py
+│   └── crud/                     # ✅ NEW: Database operations
+│       ├── __init__.py
+│       └── task_crud.py
+├── specs/
+│   └── tasks.spec
+├── tests/
+│   ├── step_impl/
+│   │   └── steps.py
+│   ├── conftest.py               # ✅ NEW: Test configuration
+│   └── unit/                     # ✅ NEW: Unit tests
+│       └── test_task_service.py
+├── alembic/                      # ✅ NEW: Database migrations
+│   ├── versions/
+│   └── alembic.ini
+├── docker-compose.yml            # ✅ NEW: Development setup
+├── Dockerfile
+├── README.md
+├── requirements.txt
+├── requirements-dev.txt          # ✅ NEW: Development dependencies
+├── .flake8
+├── .env.example                  # ✅ NEW: Environment variables template
+└── pyproject.toml                # ✅ NEW: Modern Python packaging

@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://taskuser:taskpass@db:5432/taskdb
+      - LOG_LEVEL=INFO
+    depends_on:
+      - db
+    volumes:
+      - .:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=taskdb
+      - POSTGRES_USER=taskuser
+      - POSTGRES_PASSWORD=taskpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  test:
+    build: .
+    environment:
+      - DATABASE_URL=sqlite:///:memory:
+      - TESTING=true
+    depends_on:
+      - app
+    volumes:
+      - .:/app
+    command: gauge run specs
+
+volumes:
+  postgres_data:
